@@ -1,5 +1,12 @@
 # Home Assistant Swipe Navigation
 
+> **This is the bdpub fork of [zanna-37/hass-swipe-navigation](https://github.com/zanna-37/hass-swipe-navigation)**, pinned to reviewed upstream releases.
+> `v1.16.3-bd.1` = upstream `v1.16.3` (commit `296e16f`), source reviewed 2026-12-01. Its `swipe-navigation.js` was rebuilt from that
+> source and is byte-identical to upstream's release asset (SHA-256 `9ae25fd7eda3be52d8a9937c2a1756e9e3e3c8a572f43219ddf36f2e6a7ed407`).
+> GitHub Actions are disabled on this fork so releases carry only the verified file.
+> Install via Home Assistant → Settings → Marketplace → *Add from a GitHub link* → `https://github.com/bdpub/hass-swipe-navigation`.
+> Don't install alongside the upstream plugin. All credit to the upstream author (zanna-37); licensed MIT like the original.
+
 [![hacs_badge](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://github.com/hacs/integration) ![Total dowloads](https://img.shields.io/github/downloads/zanna-37/hass-swipe-navigation/total?label=Total%20downloads) ![Downloads latest](https://img.shields.io/github/downloads/zanna-37/hass-swipe-navigation/latest/total?sort=semver&label=Dowloads%20@latest)
 
 Swipe through Home Assistant Dashboard views on mobile.
