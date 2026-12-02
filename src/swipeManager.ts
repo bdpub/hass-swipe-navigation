@@ -372,7 +372,9 @@ class SwipeManager {
       return;
     }
     const layout = PageObjectManager.haAppLayout.getDomNode();
-    if (layout != null) layout.style.overflow = "hidden";
+    // clip (not hidden): hidden makes the layout a scroll container, which re-anchors the sticky footer and
+    // makes the tab bar jump down during the animation; clip hides the sideways overflow without that
+    if (layout != null) layout.style.overflowX = "clip";
     const _in = directionLeft ? `${screen.width / 2}px` : `-${screen.width / 2}px`;
     const _out = directionLeft ? `-${screen.width / 2}px` : `${screen.width / 2}px`;
     current.style.transition = `transform ${duration}ms ease-in, opacity ${duration}ms ease-in`;
@@ -405,7 +407,7 @@ class SwipeManager {
         }
         setTimeout(function () {
           if (next != null) next.style.transition = "";
-          if (layout != null) layout.style.overflow = "";
+          if (layout != null) layout.style.overflowX = "";
         }, duration + 50);
       };
       requestAnimationFrame(bringIn);
