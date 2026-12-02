@@ -356,11 +356,12 @@ class SwipeManager {
    * Its footer (hui-view-footer) is a sibling, so it is left out of the animation and stays put.
    * Falls back to the whole view for other view types.
    */
-  private static contentNode(): HTMLElement | null {
+  private static contentNode(fallbackToView = true): HTMLElement | null {
     const view = PageObjectManager.haAppLayoutView.getDomNode() as HTMLElement | null;
     if (view == null) return null;
     const sectionsView = view.querySelector("hui-view")?.querySelector("hui-sections-view");
-    return sectionsView?.shadowRoot?.querySelector<HTMLElement>(".container") ?? view;
+    const container = sectionsView?.shadowRoot?.querySelector<HTMLElement>(".container") ?? null;
+    return container ?? (fallbackToView ? view : null);
   }
 
   /** bdpub: "swipe" animation applied to the cards only; the next view's cards slide in once rendered. */
@@ -381,9 +382,11 @@ class SwipeManager {
       SwipeManager.navigateTo(viewName);
       let tries = 0;
       const bringIn = function () {
-        const next = SwipeManager.contentNode();
-        // wait (up to ~30 frames) for HA to render the next view's cards
-        if ((next == null || next === current) && tries++ < 30) {
+        // strict: right after navigating, the new hui-view hasn't rendered its sections yet; never fall back to
+        // the whole view here, or the footer (tab bar) would slide in with it
+        const next = SwipeManager.contentNode(false);
+        // wait (up to ~60 frames, about a second) for HA to render the next view's cards
+        if ((next == null || next === current) && tries++ < 60) {
           requestAnimationFrame(bringIn);
           return;
         }
