@@ -70,6 +70,7 @@ If you want to modify the configuration, place it in the root of your dashboard 
 |--------------------|:-------:|:-------:|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | animate            | string  | `none`  | Swipe animations. Can be: `none`, `swipe`, `fade`, `flip`. The swipe animation should be considered experimental and depending on your setup may appear buggy.               |
 | animate_duration   | number  |  `200`  | Swipe animation's duration in milliseconds.                                                                                                                                  |
+| animate_content_only | boolean | `false` | **bdpub fork.** With `animate: swipe`, slide only the cards of a sections view; its footer (e.g. a bottom tab bar) stays put. |
 | enable             | boolean | `true`  | Enable or disable the swipe navigation.                                                                                                                                      |
 | enable_mouse_swipe | boolean | `false` | Enable or disable the swipe navigation via mouse.                                                                                                                            |
 | enable_on_subviews | boolean | `true`  | Enables swipe navigation while on subviews. <br>⚠️ _Note the difference between this and `skip_subviews`, which skips over subviews while navigating **from** regular views._ |

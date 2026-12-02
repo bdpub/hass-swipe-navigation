@@ -351,6 +351,64 @@ class SwipeManager {
     }
   }
 
+  /**
+   * bdpub: the cards of the current sections view (#view > hui-view > hui-sections-view, shadow > .container).
+   * Its footer (hui-view-footer) is a sibling, so it is left out of the animation and stays put.
+   * Falls back to the whole view for other view types.
+   */
+  private static contentNode(): HTMLElement | null {
+    const view = PageObjectManager.haAppLayoutView.getDomNode() as HTMLElement | null;
+    if (view == null) return null;
+    const sectionsView = view.querySelector("hui-view")?.querySelector("hui-sections-view");
+    return sectionsView?.shadowRoot?.querySelector<HTMLElement>(".container") ?? view;
+  }
+
+  /** bdpub: "swipe" animation applied to the cards only; the next view's cards slide in once rendered. */
+  private static animatedContentSwipe(viewName: string, directionLeft: boolean, duration: number) {
+    const current = SwipeManager.contentNode();
+    if (current == null) {
+      SwipeManager.navigateTo(viewName);
+      return;
+    }
+    const layout = PageObjectManager.haAppLayout.getDomNode();
+    if (layout != null) layout.style.overflow = "hidden";
+    const _in = directionLeft ? `${screen.width / 2}px` : `-${screen.width / 2}px`;
+    const _out = directionLeft ? `-${screen.width / 2}px` : `${screen.width / 2}px`;
+    current.style.transition = `transform ${duration}ms ease-in, opacity ${duration}ms ease-in`;
+    current.style.opacity = "0";
+    current.style.transform = `translate(${_in}, 0)`;
+    setTimeout(function () {
+      SwipeManager.navigateTo(viewName);
+      let tries = 0;
+      const bringIn = function () {
+        const next = SwipeManager.contentNode();
+        // wait (up to ~30 frames) for HA to render the next view's cards
+        if ((next == null || next === current) && tries++ < 30) {
+          requestAnimationFrame(bringIn);
+          return;
+        }
+        // HA caches views: leave the old cards clean for when they come back
+        current.style.transition = "";
+        current.style.transform = "";
+        current.style.opacity = "";
+        if (next != null && next !== current) {
+          next.style.transition = "";
+          next.style.opacity = "0";
+          next.style.transform = `translate(${_out}, 0)`;
+          void next.offsetWidth; // apply the start position before animating
+          next.style.transition = `transform ${duration}ms ease-out, opacity ${duration}ms ease-out`;
+          next.style.opacity = "1";
+          next.style.transform = "";
+        }
+        setTimeout(function () {
+          if (next != null) next.style.transition = "";
+          if (layout != null) layout.style.overflow = "";
+        }, duration + 50);
+      };
+      requestAnimationFrame(bringIn);
+    }, duration + 10);
+  }
+
   private static animatedNavigateTo(viewName: string, directionLeft: boolean) {
     const view = PageObjectManager.haAppLayoutView.getDomNode();
 
@@ -361,6 +419,9 @@ class SwipeManager {
       const configAnimate = ConfigManager.getCurrentConfig().getAnimate();
       if (configAnimate == "none") {
         SwipeManager.navigateTo(viewName);
+
+      } else if (configAnimate == "swipe" && ConfigManager.getCurrentConfig().getAnimateContentOnly()) {
+        SwipeManager.animatedContentSwipe(viewName, directionLeft, ConfigManager.getCurrentConfig().getAnimateDuration());
 
       } else {
         const duration = ConfigManager.getCurrentConfig().getAnimateDuration();
