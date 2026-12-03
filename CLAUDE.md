@@ -99,3 +99,14 @@ The `composedPath()` is walked from inner to outer (stops at `hui-view`). For ea
 - Dashboard YAML files live in `.hass/config/dashboards/` and must be registered in `.hass/config/dashboards.yaml`. HA must be restarted to pick up new dashboard registrations (use the HA REST API: auth flow → token → `POST /api/services/homeassistant/restart`).
 - Run tests with: `HOMEASSISTANT_URL=http://host.docker.internal:8123 npx playwright test <pattern> --project=chromium --project="Mobile Chrome"`
 - Chromium system deps must be installed first: `npx playwright install chromium && npx playwright install-deps chromium`
+
+## The owner's fork (branch `bd`)
+
+This fork adds `animate_content_only` (only the cards slide; the view's footer, e.g. a tab bar, stays put). Versions
+are `<upstream>-bd.N`; build: `bun install --ignore-scripts`, stamp the version in `src/main.ts`,
+`bun x --bun rollup --config`, then restore the placeholder. Public repo: no personal data.
+
+### Design principles
+Shared by all of the owner's projects; one source, imported here:
+
+@~/src/home-assistant/docs/design-principles.md
