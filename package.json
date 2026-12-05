@@ -4,6 +4,7 @@
     "build": "rollup --config",
     "build:watch": "rollup --config --watch",
     "typecheck": "tsc --noEmit",
+    "check": "scripts/check-paths.sh && tsc --noEmit",
     "lint": "eslint src tests *.ts"
   },
   "devDependencies": {

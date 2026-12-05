@@ -104,9 +104,10 @@ The `composedPath()` is walked from inner to outer (stops at `hui-view`). For ea
 
 This fork adds `animate_content_only` (only the cards slide; the view's footer, e.g. a tab bar, stays put). Versions
 are `<upstream>-bd.N`; build: `bun install --ignore-scripts`, stamp the version in `src/main.ts`,
-`bun x --bun rollup --config`, then restore the placeholder. Public repo: no personal data.
+`bun x --bun rollup --config`, then restore the placeholder. Quick check (no servers): `bun run check` (path guard +
+typecheck). Public repo: no personal data.
 
 ### Design principles
 Shared by all of the owner's projects; one source, imported here:
 
-@~/src/home-assistant/docs/design-principles.md
+@../home-assistant/docs/design-principles.md
